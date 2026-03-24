@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaishnavi Jenekar | AI Developer & Future Tech Founder</title>
+    <meta name="description" content="Portfolio of Vaishnavi Jenekar - AI Developer, CS Student at VIT Pune, building innovative tech solutions at the intersection of AI, renewable energy, and software.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <!-- Page Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-inner">
+            <div class="loader-logo">V<span>J</span></div>
+            <div class="loader-bar-wrap">
+                <div class="loader-bar" id="loaderBar"></div>
+            </div>
+            <span class="loader-text" id="loaderText">Initializing Systems...</span>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Three.js Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Background Glow Spheres -->
+    <div class="glow-sphere sphere-1"></div>
+    <div class="glow-sphere sphere-2"></div>
+    <div class="glow-sphere sphere-3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">VJ<span></span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-item">Home</a></li>
+                <li><a href="#about" class="nav-item">About</a></li>
+                <li><a href="#skills" class="nav-item">Skills</a></li>
+                <li><a href="#projects" class="nav-item">Projects</a></li>
+                <li><a href="#journey" class="nav-item">Journey</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
+                <a href="#contact" class="btn btn-primary btn-sm magnetic-btn">Hire Me</a>
+                <div class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-split">
+            <!-- LEFT: Text -->
+            <div class="hero-content" data-aos="fade-right" data-aos-delay="200">
+                <div class="hero-badge"><span class="badge-dot"></span> Available for Opportunities</div>
+                <h3 class="hero-greeting">Hi there, I'm</h3>
+                <h1 class="hero-name gradient-text">Vaishnavi Jenekar</h1>
+                <h2 class="hero-typed"><span class="typed-text"></span></h2>
+                <p class="hero-desc">Bridging artificial intelligence, renewable energy, and software engineering. CS student at <strong>VIT Pune</strong>, building the future one line of code at a time.</p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn btn-primary magnetic-btn"><span>View Projects</span><i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn btn-glass">Let's Talk <i class="fas fa-comments"></i></a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat"><span class="stat-num">10+</span><span class="stat-label">Projects</span></div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat"><span class="stat-num">50k+</span><span class="stat-label">Lines of Code</span></div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat"><span class="stat-num">3+</span><span class="stat-label">AI Systems</span></div>
+                </div>
+            </div>
+            <!-- RIGHT: AI Terminal Visual -->
+            <div class="hero-image-wrap" data-aos="fade-left" data-aos-delay="400">
+                <div class="ai-terminal-card">
+                    <div class="terminal-header">
+                        <span class="t-dot red"></span>
+                        <span class="t-dot yellow"></span>
+                        <span class="t-dot green"></span>
+                        <span class="t-title">vaishnavi_ai.py</span>
+                    </div>
+                    <div class="terminal-body" id="terminalBody"></div>
+                    <div class="terminal-float-badge badge-ai"><i class="fas fa-brain"></i> AI Dev</div>
+                    <div class="terminal-float-badge badge-vit"><i class="fas fa-graduation-cap"></i> VIT Pune</div>
+                    <div class="t-glow-ring"></div>
+                </div>
+            </div>
+        </div>
+        <a href="#about" class="scroll-indicator">
+            <div class="mouse"><div class="mouse-wheel"></div></div>
+            <span>Scroll</span>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">WHO I AM</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">About <span>Me</span></h2>
+            <div class="about-grid">
+                <div class="about-text glass-card" data-aos="fade-right" data-aos-delay="150">
+                    <div class="about-text-inner">
+                        <h3 class="gradient-text">Engineering the Future</h3>
+                        <p>I am a Computer Science student at <strong>Vishwakarma Institute of Technology (VIT), Pune</strong>, specializing in Artificial Intelligence. I am passionate about building real-world technology solutions by combining AI, data analytics, and software development.</p>
+                        <p>I have a strong foundation in programming and problem-solving, with experience in both frontend development and core computer science concepts. I enjoy working on innovative projects that solve practical problems and create meaningful impact.</p>
+                        
+                        <div class="about-highlights">
+                            <div class="highlight-item"><i class="fas fa-university"></i><span>CS @ VIT Pune</span></div>
+                            <div class="highlight-item"><i class="fas fa-brain"></i><span>AI & Deep Learning</span></div>
+                            <div class="highlight-item"><i class="fas fa-solar-panel"></i><span>Renewable Energy Tech</span></div>
+                            <div class="highlight-item"><i class="fas fa-rocket"></i><span>Startup Enthusiast</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="metrics-grid" data-aos="fade-left" data-aos-delay="200">
+                    <div class="metric-card glass-card">
+                        <div class="metric-icon-wrap"><i class="fas fa-laptop-code"></i></div>
+                        <h3><span class="counter" data-target="10">0</span>+</h3>
+                        <p>Projects Built</p>
+                        <div class="metric-glow"></div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <div class="metric-icon-wrap secondary"><i class="fas fa-layer-group"></i></div>
+                        <h3><span class="counter" data-target="12">0</span>+</h3>
+                        <p>Tech Stacks</p>
+                        <div class="metric-glow secondary"></div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <div class="metric-icon-wrap"><i class="fas fa-code-branch"></i></div>
+                        <h3><span class="counter" data-target="50">0</span>k+</h3>
+                        <p>Lines of Code</p>
+                        <div class="metric-glow"></div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <div class="metric-icon-wrap secondary"><i class="fas fa-lightbulb"></i></div>
+                        <h3><span class="counter" data-target="15">0</span>+</h3>
+                        <p>Ideas Prototyped</p>
+                        <div class="metric-glow secondary"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills-section">
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">WHAT I USE</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Technical <span>Arsenal</span></h2>
+            <div class="skills-grid">
+                <div class="skill-category glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="category-header"><div class="category-icon"><i class="fas fa-code"></i></div><h3>Programming</h3></div>
+                    <div class="skill-tags">
+                        <span class="skill-tag"><i class="fab fa-python"></i> Python</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag"><i class="fab fa-js"></i> JavaScript</span>
+                        <span class="skill-tag"><i class="fab fa-java"></i> Java</span>
+                    </div>
+                </div>
+                <div class="skill-category glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="category-header"><div class="category-icon secondary"><i class="fas fa-robot"></i></div><h3>AI & Technologies</h3></div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Artificial Intelligence</span>
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">Deep Learning</span>
+                        <span class="skill-tag">Web Development</span>
+                        <span class="skill-tag"><i class="fas fa-fire"></i> Firebase</span>
+                        <span class="skill-tag">REST APIs</span>
+                    </div>
+                </div>
+                <div class="skill-category glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="category-header"><div class="category-icon"><i class="fas fa-tools"></i></div><h3>Tools & Frameworks</h3></div>
+                    <div class="skill-tags">
+                        <span class="skill-tag"><i class="fab fa-github"></i> GitHub</span>
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">Arduino</span>
+                        <span class="skill-tag">OpenCV</span>
+                        <span class="skill-tag">MediaPipe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects-section">
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">WHAT I'VE BUILT</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Featured <span>Projects</span></h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card-bg" style="--proj-color: #6366f1;"></div>
+                    <div class="project-inner">
+                        <div class="project-header">
+                            <div class="project-icon-wrap" style="--proj-color: #6366f1;"><i class="fas fa-shield-alt"></i></div>
+                            <div class="project-links">
+                                <a href="#" class="icon-link" title="GitHub"><i class="fab fa-github"></i></a>
+                                <a href="#" class="icon-link" title="Demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-number">01</div>
+                        <h3 class="project-title">AI Data Vault</h3>
+                        <p class="project-desc">Explainable Privacy-Preserving AI Data Vault for Financial Decision Support using advanced cryptography.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>AI/ML</span><span>Cryptography</span><span>Firebase</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-card-bg" style="--proj-color: #22c55e;"></div>
+                    <div class="project-inner">
+                        <div class="project-header">
+                            <div class="project-icon-wrap" style="--proj-color: #22c55e;"><i class="fas fa-hand-paper"></i></div>
+                            <div class="project-links">
+                                <a href="#" class="icon-link"><i class="fab fa-github"></i></a>
+                                <a href="#" class="icon-link"><i class="fas fa-play"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-number">02</div>
+                        <h3 class="project-title">Gesture Laptop Control</h3>
+                        <p class="project-desc">A touchless control system utilizing computer vision to map hand gestures to OS commands in real-time.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>OpenCV</span><span>MediaPipe</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-card-bg" style="--proj-color: #f59e0b;"></div>
+                    <div class="project-inner">
+                        <div class="project-header">
+                            <div class="project-icon-wrap" style="--proj-color: #f59e0b;"><i class="fas fa-tasks"></i></div>
+                            <div class="project-links">
+                                <a href="#" class="icon-link"><i class="fab fa-github"></i></a>
+                                <a href="#" class="icon-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-number">03</div>
+                        <h3 class="project-title">Advanced Task Manager</h3>
+                        <p class="project-desc">Full Stack Web Application for complex task management with real-time sync and authentication.</p>
+                        <div class="project-tech">
+                            <span>JS</span><span>Web Dev</span><span>Firebase</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 4 -->
+                <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="project-card-bg" style="--proj-color: #ec4899;"></div>
+                    <div class="project-inner">
+                        <div class="project-header">
+                            <div class="project-icon-wrap" style="--proj-color: #ec4899;"><i class="fas fa-book-reader"></i></div>
+                            <div class="project-links">
+                                <a href="#" class="icon-link"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-number">04</div>
+                        <h3 class="project-title">Phonics Tutor</h3>
+                        <p class="project-desc">An interactive educational tool built to assist early readers with pronunciation using AI voice analysis.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>Audio Processing</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 5 -->
+                <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="project-card-bg" style="--proj-color: #06b6d4;"></div>
+                    <div class="project-inner">
+                        <div class="project-header">
+                            <div class="project-icon-wrap" style="--proj-color: #06b6d4;"><i class="fas fa-newspaper"></i></div>
+                            <div class="project-links">
+                                <a href="#" class="icon-link"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-number">05</div>
+                        <h3 class="project-title">Bias Detection in News</h3>
+                        <p class="project-desc">A machine learning model designed to identify and analyze bias in news articles using natural language processing techniques.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>Machine Learning</span><span>NLP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision" class="section vision-section">
+        <div class="container">
+            <div class="vision-container glass-card" data-aos="zoom-in">
+                <div class="vision-grid">
+                    <div class="vision-icon-wrap">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="vision-content">
+                        <i class="fas fa-quote-left vision-quote-icon"></i>
+                        <h2 class="vision-text">"My goal is to build innovative, AI-driven solutions that solve real-world problems and create a meaningful impact on society, while growing into a skilled developer and future tech entrepreneur."</h2>
+                        <div class="vision-author">
+                            <div class="author-line"></div>
+                            <span>Vaishnavi Jenekar</span>
+                            <span class="author-title">AI Developer & CS Student</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Section -->
+    <section id="journey" class="section journey-section">
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">MY PATH</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Tech <span>Journey</span></h2>
+            <div class="journey-grid">
+                <!-- Timeline -->
+                <div class="timeline" data-aos="fade-right" data-aos-delay="100">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"><i class="fas fa-star"></i></div>
+                        <div class="timeline-content glass-card">
+                            <div class="timeline-year">2026</div>
+                            <h4>Exploring Startup Ideas</h4>
+                            <p>Currently researching and prototyping AI and energy technology intersections for future ventures.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"><i class="fas fa-robot"></i></div>
+                        <div class="timeline-content glass-card">
+                            <div class="timeline-year">2025</div>
+                            <h4>Developed AI Applications</h4>
+                            <p>Built complex systems involving OpenCV, MediaPipe, and privacy-preserving AI technology.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"><i class="fas fa-code"></i></div>
+                        <div class="timeline-content glass-card">
+                            <div class="timeline-year">2024</div>
+                            <h4>Built First Python Projects</h4>
+                            <p>Started building core logic projects like the Phonics Tutor and gesture control system.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"><i class="fas fa-university"></i></div>
+                        <div class="timeline-content glass-card">
+                            <div class="timeline-year">2023</div>
+                            <h4>Started Programming Journey</h4>
+                            <p>Enrolled in CS at VIT Pune, discovering the power of code and computational thinking.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Achievements -->
+                <div class="achievements" data-aos="fade-left" data-aos-delay="200">
+                    <h3 class="sub-title">Key Milestones</h3>
+                    <div class="achievement-list">
+                        <div class="achievement-item glass-card">
+                            <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+                            <div>
+                                <h4>Global Hackathons</h4>
+                                <p>Participated & innovated in competitive coding events, pushing boundaries with creative solutions.</p>
+                            </div>
+                        </div>
+                        <div class="achievement-item glass-card">
+                            <div class="achievement-icon secondary"><i class="fas fa-certificate"></i></div>
+                            <div>
+                                <h4>AI Certifications</h4>
+                                <p>Specialized training in Deep Learning & System Architecture from leading institutions.</p>
+                            </div>
+                        </div>
+                        <div class="achievement-item glass-card">
+                            <div class="achievement-icon"><i class="fas fa-microchip"></i></div>
+                            <div>
+                                <h4>Academic Excellence</h4>
+                                <p>Developed standout projects utilizing modern hardware architectures and AI frameworks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">SAY HELLO</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Let's <span>Connect</span></h2>
+            <div class="contact-wrapper" data-aos="fade-up" data-aos-delay="150">
+                <div class="contact-info glass-card">
+                    <h3>Get In Touch</h3>
+                    <p>Whether you have a question about my projects, want to discuss AI technology, or are interested in a collaboration—I'd love to hear from you.</p>
+                    <div class="contact-details">
+                        <div class="detail-item"><i class="fas fa-envelope"></i><span>vaishnavijenekar48@gmail.com</span></div>
+                        <div class="detail-item"><i class="fas fa-map-marker-alt"></i><span>Pune, Maharashtra, India</span></div>
+                        <div class="detail-item"><i class="fas fa-graduation-cap"></i><span>VIT Pune — CS (AI)</span></div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://github.com/vaishnavijenekar48-commits" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/vaish.naavi_01?igsh=MXgybThhaWtvOWg5aA==" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form glass-card" id="contactForm">
+                    <div class="input-group">
+                        <input type="text" id="name" name="from_name" required placeholder=" ">
+                        <label for="name"><i class="fas fa-user"></i> Your Name</label>
+                        <div class="input-line"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" name="from_email" required placeholder=" ">
+                        <label for="email"><i class="fas fa-envelope"></i> Your Email</label>
+                        <div class="input-line"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="subject" name="subject" placeholder=" ">
+                        <label for="subject"><i class="fas fa-tag"></i> Subject</label>
+                        <div class="input-line"></div>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="message" name="message" rows="4" required placeholder=" "></textarea>
+                        <label for="message"><i class="fas fa-comment"></i> Your Message</label>
+                        <div class="input-line"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn magnetic-btn">
+                        <span>Send Message</span> <i class="fas fa-paper-plane"></i>
+                    </button>
+                    <div class="form-success" id="formSuccess">
+                        <i class="fas fa-check-circle"></i> Message sent successfully! I'll get back to you soon.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced AI Chatbot Widget -->
+    <div class="chatbot-widget" id="chatbotWidget">
+        <div class="chat-toggle" id="chatToggle">
+            <div class="chat-toggle-inner">
+                <i class="fas fa-robot chat-icon-open"></i>
+                <i class="fas fa-times chat-icon-close"></i>
+            </div>
+            <div class="chat-pulse"></div>
+            <span class="chat-badge" id="chatBadge">1</span>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="chat-avatar">
+                    <i class="fas fa-robot"></i>
+                    <span class="chat-status-dot"></span>
+                </div>
+                <div class="chat-header-info">
+                    <h4>Vaishnavi's AI</h4>
+                    <span class="chat-status">Online — Ready to help</span>
+                </div>
+                <button class="chat-minimize" id="chatMinimize" title="Minimize"><i class="fas fa-minus"></i></button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message-group bot-group">
+                    <div class="message bot-message">
+                        <span>👋 Hi! I'm Vaishnavi's AI assistant. I can tell you about her skills, projects, vision, and background. What would you like to know?</span>
+                    </div>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <div class="quick-replies" id="quickReplies">
+                    <button class="quick-reply">👁️ Her Vision</button>
+                    <button class="quick-reply">🚀 AI Projects</button>
+                    <button class="quick-reply">💻 Tech Stack</button>
+                    <button class="quick-reply">🎓 Education</button>
+                    <button class="quick-reply">📬 Contact</button>
+                    <button class="quick-reply">🏆 Achievements</button>
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" id="chatInput" placeholder="Ask me anything about Vaishnavi...">
+                    <button id="sendBtn" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <a href="#home" class="footer-logo">VJ<span></span></a>
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <p class="footer-copy">&copy; 2026 Vaishnavi Jenekar. Crafted with <i class="fas fa-bolt text-accent"></i> & <i class="fas fa-brain text-secondary"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
